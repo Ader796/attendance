@@ -451,7 +451,7 @@ function userMenu(u){sheet(`<h3>${esc(u.name)}</h3><div class="muted">@${esc(u.u
   <button class="btn ${u.active?"bad":"ok"} block" style="margin-top:16px" onclick="doActive(${u.id},${!u.active})">${u.active?t("deactivate"):t("activate")}</button><button class="btn bad block" style="margin-top:8px" onclick="doDel(${u.id})">🗑 ${t("del_user")}</button>`);$("#rr").value=u.role}
 const adm=(fn,a)=>guard(async()=>{await A(fn,a);closeSheet();toast(t("saved"));render()});
 const doReset=id=>adm("att_admin_reset_pin",{p_user:id,p_pin:$("#rp").value});
-const doBal=id=>adm("att_admin_set_balance",{p_user:id,p_days:Number($("#rb").value)});
+const doBal=id=>adm("att_admin_set_balance",{p_user:id,p_total:Number($("#rb").value)});
 const doRole=id=>adm("att_admin_set_role",{p_user:id,p_role:$("#rr").value});
 const doDel=id=>{if(confirm(t("confirm_del")))adm("att_admin_delete_user",{p_user:id})};
 const doActive=(id,v)=>adm("att_admin_set_active",{p_user:id,p_active:v});
