@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5e57">
+<title>AFH – Fragrance Production</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AFH">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pri:#0f5e57;--pri2:#14796f;--pri-l:#e3f2f0;--acc:#f5a524;--bg:#f2f6f5;--card:#fff;--tx:#12302d;--mut:#6b8280;--line:#e1eae8;--ok:#1b9e5a;--warn:#e08a00;--bad:#d64545;--lv:#6a5acd;--off:#8a9a98;--r:18px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,"Segoe UI",Tahoma,sans-serif;font-size:16px}
+body{min-height:100vh;padding-bottom:84px}
+button,input,select,textarea{font:inherit;color:inherit}
+header.top{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 26px 26px;position:sticky;top:0;z-index:5;box-shadow:0 6px 18px #0f5e5733}
+.top .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top h1{margin:0;font-size:19px;font-weight:800}
+.top .sub{opacity:.85;font-size:13px;margin-top:2px}
+.chip-btn{background:#ffffff26;border:0;color:#fff;border-radius:12px;padding:7px 12px;font-weight:600;cursor:pointer}
+main{padding:16px;max-width:760px;margin:0 auto}
+.card{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:0 2px 10px #12302d0d}
+.card h2{margin:0 0 10px;font-size:17px;font-weight:700}
+.muted{color:var(--mut);font-size:13px}
+.btn{border:0;border-radius:14px;padding:12px 18px;font-weight:700;cursor:pointer;background:var(--pri);color:#fff;transition:transform .08s,opacity .2s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.45}
+.btn.sec{background:var(--pri-l);color:var(--pri)}.btn.bad{background:#fde8e8;color:var(--bad)}.btn.ok{background:var(--ok)}.btn.acc{background:var(--acc);color:#3b2600}
+.btn.sm{padding:7px 12px;font-size:14px;border-radius:11px}
+.btn.block{width:100%}
+input,select,textarea{width:100%;border:1.5px solid var(--line);background:#fbfdfd;border-radius:12px;padding:11px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--pri2);background:#fff}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:10px 0 5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.login{max-width:380px;margin:9vh auto 0;padding:0 18px;text-align:center}
+.logo{width:76px;height:76px;border-radius:24px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;display:grid;place-items:center;font-size:38px;margin:0 auto 14px;box-shadow:0 10px 24px #0f5e5740}
+.login h1{margin:0 0 4px;font-size:24px}
+.login .card{text-align:start;margin-top:22px}
+.err{background:#fde8e8;color:var(--bad);padding:10px 12px;border-radius:12px;margin-top:12px;font-size:14px;font-weight:600}
+.bignow{text-align:center;padding:22px 16px}
+.clock{font-size:46px;font-weight:800;letter-spacing:1px;direction:ltr;color:var(--pri)}
+.clock-d{color:var(--mut);margin-top:-4px}
+.shiftpill{display:inline-block;background:var(--pri-l);color:var(--pri);border-radius:20px;padding:5px 14px;font-weight:700;font-size:14px;margin-top:10px}
+.punch{width:100%;margin-top:18px;padding:20px;font-size:22px;border-radius:20px;border:0;font-weight:800;color:#fff;cursor:pointer;box-shadow:0 10px 22px #0f5e5740;background:linear-gradient(135deg,var(--ok),#13854c)}
+.punch.out{background:linear-gradient(135deg,var(--acc),#e08a00);color:#3b2600;box-shadow:0 10px 22px #e08a0040}
+.punch:disabled{background:#cfdad8;color:#fff;box-shadow:none}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.times div{background:var(--bg);border-radius:14px;padding:10px;text-align:center}
+.times b{display:block;font-size:20px;direction:ltr}
+.st{display:inline-block;border-radius:20px;padding:3px 11px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.st.present{background:#dcf5e7;color:var(--ok)}.st.late{background:#fff0d1;color:var(--warn)}.st.absent{background:#fde8e8;color:var(--bad)}
+.st.leave{background:#e9e6fb;color:var(--lv)}.st.off,.st.future{background:#edf1f0;color:var(--off)}.st.pending{background:#e6eef9;color:#3b6fb5}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.stat{background:#fff;border-radius:16px;padding:10px 4px;text-align:center;box-shadow:0 2px 10px #12302d0d}
+.stat b{display:block;font-size:24px;font-weight:800}.stat span{font-size:12px;color:var(--mut)}
+.list .item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.list .item:last-child{border:0}.item .l{min-width:0}.item .l b{display:block}.item small{color:var(--mut)}
+.nav{position:fixed;bottom:0;inset-inline:0;background:#fff;display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #12302d14;z-index:6;border-radius:20px 20px 0 0}
+.nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11.5px;font-weight:600;color:var(--mut);padding:5px 8px;border-radius:12px;cursor:pointer;position:relative;flex:1}
+.nav button .i{font-size:21px}.nav button.on{color:var(--pri);background:var(--pri-l)}
+.badge{position:absolute;top:0;inset-inline-end:14px;background:var(--bad);color:#fff;border-radius:10px;font-size:11px;padding:0 6px;min-width:18px}
+.sheet-bg{position:fixed;inset:0;background:#0008;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;animation:up .2s}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.sheet h3{margin:0 0 6px}
+.toast{position:fixed;top:14px;inset-inline:14px;margin:auto;max-width:420px;background:var(--tx);color:#fff;padding:12px 16px;border-radius:14px;z-index:40;text-align:center;font-weight:600}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{background:var(--pri-l);color:var(--pri);padding:8px 6px;font-size:12.5px;text-align:center}
+.tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}
+.tbl td:first-child,.tbl th:first-child{text-align:start}
+.scroll{overflow-x:auto;margin:0 -4px}
+.wk{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:12.5px}
+.wk th{font-weight:600;color:var(--mut);padding:2px}.wk td{padding:2px;text-align:center}
+.wk td.nm{font-weight:700;text-align:start;padding-inline-end:6px;white-space:nowrap}
+.cell{border-radius:10px;padding:6px 2px;background:var(--pri-l);color:var(--pri);font-weight:700;min-width:50px;font-size:12px}
+.cell.none{background:#f0f3f2;color:var(--off)}.cell.off{background:#edf1f0;color:var(--off)}.cell.today{outline:2px solid var(--acc)}
+.cell select{padding:5px 2px;font-size:12px;border-radius:9px;min-width:54px}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px;gap:3px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;border-radius:10px;padding:8px;font-weight:700;color:var(--mut);cursor:pointer}.seg button.on{background:#fff;color:var(--pri);box-shadow:0 1px 6px #0002}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.empty{text-align:center;color:var(--mut);padding:22px 0}
+.dow{display:flex;gap:6px;flex-wrap:wrap}.dow label{margin:0;display:flex;align-items:center;gap:5px;background:var(--bg);padding:6px 10px;border-radius:10px;color:var(--tx)}.dow input{width:auto}
+@media print{.nav,header.top,.btn,.seg,.chip-btn,.toast{display:none!important}body{background:#fff;padding:0}.card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}main{max-width:none;padding:0}.scroll{overflow:visible}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="config.js"></script>
+<script>
+"use strict";
+/* ---------- i18n ---------- */
+const T={
+ar:{app:"حضور وانصراف",company:"أرما للصابون والكيماويات",user:"اسم المستخدم",pin:"الرقم السري (PIN)",login:"دخول",logout:"خروج",lang:"English",
+bad_login:"اسم المستخدم أو الرقم السري غير صحيح",locked:"محاولات كتير غلط. حاول بعد 5 دقايق",net:"مشكلة في الاتصال. حاول تاني",forbidden:"غير مسموح",
+home:"الرئيسية",month:"شهري",leave:"الإجازات",sched:"الجدول",team:"الفريق",reports:"التقارير",admin:"الإدارة",
+checkin:"تسجيل حضور",checkout:"تسجيل انصراف",in:"الحضور",out:"الانصراف",today:"اليوم",shift:"الوردية",dayoff:"إجازة أسبوعية / يوم راحة",
+st_present:"حاضر",st_late:"متأخر",st_absent:"غائب",st_leave:"إجازة",st_off:"راحة",st_pending:"لم يسجل بعد",st_future:"قادم",
+checked_in:"تم تسجيل حضورك",checked_out:"تم تسجيل انصرافك",marked:"تم تسجيلك غائب/إجازة اليوم، كلم المسؤول",
+srv:"الوقت من السيرفر ولا يمكن تعديله",bal:"رصيد الإجازات",days:"يوم",
+hrs:"ساعات",worked:"ساعات العمل",late_m:"دقائق تأخير",early_m:"دقائق انصراف مبكر",ot:"أوفر تايم (ساعة)",
+req_leave:"طلب إجازة",from:"من",to:"إلى",reason:"السبب",send:"إرسال الطلب",my_req:"طلباتي",pending:"قيد المراجعة",approved:"موافق عليها",rejected:"مرفوضة",cancelled:"ملغية",cancel:"إلغاء الطلب",
+inbox:"طلبات للمراجعة",approve:"موافقة",reject:"رفض",note:"ملاحظة",none:"لا يوجد",
+week:"الأسبوع",copy_prev:"نسخ الأسبوع اللي فات",prev:"السابق",next:"التالي",unassigned:"-",offd:"راحة",default_shift:"الافتراضي",
+present_n:"حاضر",late_n:"متأخر",absent_n:"غائب",leave_n:"إجازة",pend_n:"لم يسجل",
+edit_day:"تعديل اليوم",status:"الحالة",set_present:"حاضر",set_absent:"غائب",set_leave:"إجازة",clear:"مسح التسجيل",save:"حفظ",close:"إغلاق",reason_req:"اكتب سبب التعديل (إجباري)",
+time_in:"وقت الحضور",time_out:"وقت الانصراف",saved:"تم الحفظ",
+report_m:"تقرير الشهر",export:"تصدير Excel",person:"الاسم",detail:"تفاصيل",
+users:"المستخدمين",add_user:"إضافة مستخدم",name:"الاسم",role:"الدور",r_tech:"فني",r_engineer:"مهندس",r_admin:"المالك",
+reset_pin:"تغيير PIN",deactivate:"إيقاف",activate:"تفعيل",newpin:"PIN جديد (4 أرقام أو أكتر)",set_bal:"رصيد الإجازات",
+settings:"الإعدادات",shift_start:"بداية الوردية الافتراضية",shift_hours:"طول الوردية (ساعات)",grace:"سماح التأخير (دقائق)",offdays:"أيام الراحة الأسبوعية",
+shifts:"الورديات",shift_name:"اسم الوردية",add_shift:"إضافة وردية",del:"حذف",
+days_ar:["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],
+chpin:"تغيير الرقم السري",old_pin:"الرقم الحالي",must:"لازم تغير الرقم السري قبل ما تكمل",done:"تم",inactive:"موقوف",
+e_USERNAME_TAKEN:"اسم المستخدم موجود",e_SHORT_PIN:"الرقم السري قصير (4 على الأقل)",e_REASON_REQUIRED:"السبب إجباري",e_BAD_DATES:"التواريخ غير صحيحة",e_OVERLAP:"فيه طلب إجازة متداخل",
+e_INSUFFICIENT_BALANCE:"الرصيد غير كافي",e_ALREADY_IN:"سجلت حضورك قبل كده",e_ALREADY_OUT:"سجلت انصرافك قبل كده",e_NO_IN:"لازم تسجل حضور الأول",e_MARKED:"تم تسجيلك غائب/إجازة اليوم",e_BAD_LOGIN:"الرقم الحالي غلط",e_BAD_INPUT:"بيانات ناقصة",e_NOT_PENDING:"الطلب اتقرر قبل كده",e_SELF:"مينفعش على نفسك",
+tomorrow_note:"الأيام بتتحسب بتوقيت القاهرة",mgr_only:"للمسؤولين فقط",total:"الإجمالي",
+prod:"الإنتاج",mixing:"الخلط",filling:"التعبئة والتغليف",product:"اسم المنتج / العطر",qty:"الكمية",add:"إضافة",prod_today:"إنتاج اليوم",prod_hist:"السجل",
+gps:"موقع المصنع (GPS)",lat:"خط العرض",lon:"خط الطول",radius:"نصف قطر المنطقة المسموحة (متر)",use_loc:"استخدم موقعي الحالي",loc_set:"تم أخذ الموقع",gps_off:"لم يتم تحديد موقع المصنع بعد، الحضور مسموح من أي مكان",
+e_OUT_OF_AREA:"انت خارج منطقة المصنع. لازم تكون داخل المصنع لتسجيل الحضور",e_GPS_REQUIRED:"لازم تفعّل الموقع (GPS) وتسمح للمتصفح",loc_wait:"جاري تحديد موقعك...",loc_err:"تعذر تحديد الموقع. فعّل الـ GPS واسمح بالوصول للموقع",
+used_l:"مستخدم",remain_l:"متبقي",total_l:"الإجمالي",del_user:"حذف المستخدم",confirm_del:"متأكد؟ هيتم حذف المستخدم وكل سجلاته نهائيًا",
+print:"طباعة / PDF",r_att:"الحضور",r_late:"التأخير والغياب",r_prod:"الإنتاج",r_leave:"الإجازات",daily:"يومي",monthly:"شهري",dash_owner:"لوحة المالك",dash_eng:"لوحة المهندس",dash_tech:"لوحة الفني",
+today_board:"حضور اليوم",pending_leave:"طلبات إجازة معلّقة",total_prod:"إجمالي الإنتاج",pdf_hint:"للحفظ PDF: اختار «حفظ كـ PDF» من نافذة الطباعة",shift_n1:"الوردية الأولى",shift_n2:"الوردية الثانية",readonly:"الجدول للعرض فقط",
+install:"ثبّت التطبيق: من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية»",all:"الكل",by_product:"حسب المنتج",
+ },
+en:{app:"Attendance",company:"Arma Soap & Chemicals",user:"Username",pin:"PIN",login:"Sign in",logout:"Sign out",lang:"عربي",
+bad_login:"Wrong username or PIN",locked:"Too many attempts. Try again in 5 minutes",net:"Connection problem. Try again",forbidden:"Not allowed",
+home:"Home",month:"Month",leave:"Leave",sched:"Schedule",team:"Team",reports:"Reports",admin:"Admin",
+checkin:"Check in",checkout:"Check out",in:"In",out:"Out",today:"Today",shift:"Shift",dayoff:"Day off",
+st_present:"Present",st_late:"Late",st_absent:"Absent",st_leave:"Leave",st_off:"Off",st_pending:"Not yet",st_future:"Upcoming",
+checked_in:"You are checked in",checked_out:"You are checked out",marked:"You are marked absent/leave today. Ask your manager",
+srv:"Time comes from the server and cannot be edited",bal:"Leave balance",days:"days",
+hrs:"h",worked:"Hours worked",late_m:"Late minutes",early_m:"Early-leave minutes",ot:"Overtime (h)",
+req_leave:"Request leave",from:"From",to:"To",reason:"Reason",send:"Send request",my_req:"My requests",pending:"Pending",approved:"Approved",rejected:"Rejected",cancelled:"Cancelled",cancel:"Cancel request",
+inbox:"Requests to review",approve:"Approve",reject:"Reject",note:"Note",none:"Nothing here",
+week:"Week",copy_prev:"Copy last week",prev:"Prev",next:"Next",unassigned:"-",offd:"Off",default_shift:"Default",
+present_n:"Present",late_n:"Late",absent_n:"Absent",leave_n:"Leave",pend_n:"Not yet",
+edit_day:"Edit day",status:"Status",set_present:"Present",set_absent:"Absent",set_leave:"Leave",clear:"Clear record",save:"Save",close:"Close",reason_req:"Reason for the edit (required)",
+time_in:"Check-in time",time_out:"Check-out time",saved:"Saved",
+report_m:"Monthly report",export:"Export Excel",person:"Name",detail:"Details",
+users:"Users",add_user:"Add user",name:"Name",role:"Role",r_tech:"Technician",r_engineer:"Engineer",r_admin:"Owner",
+reset_pin:"Reset PIN",deactivate:"Deactivate",activate:"Activate",newpin:"New PIN (4+ digits)",set_bal:"Leave balance",
+settings:"Settings",shift_start:"Default shift start",shift_hours:"Shift length (hours)",grace:"Lateness grace (min)",offdays:"Weekly days off",
+shifts:"Shifts",shift_name:"Shift name",add_shift:"Add shift",del:"Delete",
+days_ar:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
+chpin:"Change PIN",old_pin:"Current PIN",must:"You must change your PIN before continuing",done:"Done",inactive:"Inactive",
+e_USERNAME_TAKEN:"Username already exists",e_SHORT_PIN:"PIN too short (min 4)",e_REASON_REQUIRED:"Reason is required",e_BAD_DATES:"Invalid dates",e_OVERLAP:"Overlapping leave request",
+e_INSUFFICIENT_BALANCE:"Not enough balance",e_ALREADY_IN:"Already checked in",e_ALREADY_OUT:"Already checked out",e_NO_IN:"Check in first",e_MARKED:"You are marked absent/leave today",e_BAD_LOGIN:"Current PIN is wrong",e_BAD_INPUT:"Missing data",e_NOT_PENDING:"Already decided",e_SELF:"Not on yourself",
+tomorrow_note:"Days follow Cairo time",mgr_only:"Managers only",total:"Total",
+prod:"Production",mixing:"Mixing",filling:"Filling / Packaging",product:"Product / fragrance name",qty:"Quantity",add:"Add",prod_today:"Today's production",prod_hist:"History",
+gps:"Factory location (GPS)",lat:"Latitude",lon:"Longitude",radius:"Allowed radius (meters)",use_loc:"Use my current location",loc_set:"Location captured",gps_off:"Factory location not set yet: check-in is allowed from anywhere",
+e_OUT_OF_AREA:"You are outside the factory area. You must be inside the factory to check in",e_GPS_REQUIRED:"Turn on location (GPS) and allow the browser to use it",loc_wait:"Getting your location...",loc_err:"Could not get your location. Turn on GPS and allow location access",
+used_l:"Used",remain_l:"Remaining",total_l:"Total",del_user:"Delete user",confirm_del:"Sure? The user and all their records will be deleted permanently",
+print:"Print / PDF",r_att:"Attendance",r_late:"Late & absence",r_prod:"Production",r_leave:"Leave",daily:"Daily",monthly:"Monthly",dash_owner:"Owner dashboard",dash_eng:"Engineer dashboard",dash_tech:"Technician dashboard",
+today_board:"Today's attendance",pending_leave:"Pending leave requests",total_prod:"Total production",pdf_hint:"To save as PDF choose “Save as PDF” in the print dialog",shift_n1:"Shift 1",shift_n2:"Shift 2",readonly:"Schedule is view-only",
+install:"Install the app: browser menu, then “Add to Home Screen”",all:"All",by_product:"By product",
+ }
+};
+let lang=localStorage.getItem("lang")||"ar";
+const t=k=>(T[lang][k]??T.ar[k]??k);
+const S={token:localStorage.getItem("tok")||"",me:null,tab:"home",off:0,view:null};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AR=lang=>lang==="ar"?"ar-EG":"en-GB";
+
+/* ---------- api ---------- */
+async function rpc(fn,args={}){
+  let r;
+  try{r=await fetch(`${CFG.url}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:CFG.key,"Content-Type":"application/json"},body:JSON.stringify(args)});}
+  catch(e){throw new Error(t("net"));}
+  const txt=await r.text(); let j=null; try{j=JSON.parse(txt)}catch(e){}
+  if(!r.ok){
+    const m=(j&&j.message)||"";
+    if(m==="AUTH"){S.token="";localStorage.removeItem("tok");S.me=null;render();throw new Error("");}
+    if(m==="FORBIDDEN")throw new Error(t("forbidden"));
+    throw new Error(T[lang]["e_"+m]||m||t("net"));
+  }
+  return j;
+}
+const A=(fn,a)=>rpc(fn,Object.assign({p_token:S.token},a||{}));
+function toast(m){if(!m)return;const d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600);}
+const guard=async f=>{try{return await f()}catch(e){toast(e.message)}};
+
+/* ---------- time helpers ---------- */
+const tz=()=>S.me?.tz||"Africa/Cairo";
+const fmtT=iso=>iso?new Date(iso).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:tz()}):"--:--";
+const fmtD=(d,o)=>new Date(d+"T12:00:00Z").toLocaleDateString(AR(lang),Object.assign({day:"numeric",month:"short",timeZone:"UTC"},o||{}));
+const addD=(d,n)=>{const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const dow=d=>new Date(d+"T12:00:00Z").getUTCDay();
+const weekStart=d=>addD(d,-((dow(d)+1)%7)); // Saturday start
+const hm=min=>min==null?"-":`${Math.floor(min/60)}:${String(Math.round(min%60)).padStart(2,"0")}`;
+const stat=s=>`<span class="st ${s}">${t("st_"+s)}</span>`;
+const roleName=r=>t("r_"+r);
+
+/* ---------- shell ---------- */
+function isStaff(){return S.me&&(S.me.role==="engineer"||S.me.role==="admin")}
+function isAdmin(){return S.me&&S.me.role==="admin"}
+function shell(inner,sub){
+  const tabs=[["home","🏠",t("home")]];
+  if(!isAdmin())tabs.push(["month","📅",t("month")]);
+  tabs.push(["leave","🌴",t("leave")],["sched","🗓️",t("sched")]);
+  if(isStaff())tabs.push(["team","👥",t("team")],["reports","📊",t("reports")]);
+  if(isAdmin())tabs.push(["admin","⚙️",t("admin")]);
+  return `<header class="top"><div class="row"><div><h1>${esc(S.me.name)}</h1><div class="sub">AFH · ${roleName(S.me.role)}</div></div>
+   <div style="display:flex;gap:6px"><button class="chip-btn" onclick="toggleLang()">${t("lang")}</button><button class="chip-btn" onclick="pinSheet()">🔑</button><button class="chip-btn" onclick="logout()">${t("logout")}</button></div></div></header>
+  <main>${inner}</main>
+  <nav class="nav">${tabs.map(([k,i,l])=>`<button class="${S.tab===k?"on":""}" onclick="go('${k}')"><span class="i">${i}</span>${l}${k==="leave"&&S.pendingN?`<span class="badge">${S.pendingN}</span>`:""}</button>`).join("")}</nav>`;
+}
+function go(k){S.tab=k;S.view=null;render()}
+function toggleLang(){lang=lang==="ar"?"en":"ar";localStorage.setItem("lang",lang);document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";render()}
+async function logout(){try{await A("att_logout")}catch(e){}S.token="";localStorage.removeItem("tok");S.me=null;render()}
+
+/* ---------- login ---------- */
+function loginView(err){
+  return `<div class="login"><div class="logo">🏭</div><h1>AFH</h1><div class="muted">Fragrance Production · إنتاج العطور</div>
+  <div class="card"><label>${t("user")}</label><input id="lu" autocomplete="username" autocapitalize="none" inputmode="text">
+  <label>${t("pin")}</label><input id="lp" type="password" inputmode="numeric" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+  ${err?`<div class="err">${esc(err)}</div>`:""}<button class="btn block" style="margin-top:16px" onclick="doLogin()">${t("login")}</button></div>
+  <button class="chip-btn" style="background:var(--pri-l);color:var(--pri)" onclick="toggleLang()">${t("lang")}</button></div>`;
+}
+async function doLogin(){
+  const u=$("#lu").value.trim(),p=$("#lp").value;if(!u||!p)return;
+  try{const r=await rpc("att_login",{p_username:u,p_pin:p});
+    if(r.error){$("#app").innerHTML=loginView(r.error==="LOCKED"?t("locked"):t("bad_login"));return}
+    S.token=r.token;localStorage.setItem("tok",r.token);S.tab="home";await boot();
+  }catch(e){$("#app").innerHTML=loginView(e.message)}
+}
+
+/* ---------- boot / render ---------- */
+let tick=null,skew=0;
+async function boot(){
+  if(!S.token){render();return}
+  try{S.me=await A("att_me");skew=new Date(S.me.now)-Date.now();
+    if(isStaff()){const l=await A("att_leave_inbox",{p_status:"pending"});S.pendingN=l.length}else S.pendingN=0;
+  }catch(e){if(e.message)toast(e.message)}
+  render();
+}
+async function render(){
+  const app=$("#app");clearInterval(tick);
+  if(!S.token||!S.me){app.innerHTML=loginView();return}
+  if(S.me.must_change){app.innerHTML=shell(`<div class="card"><h2>🔑 ${t("must")}</h2>${pinForm(true)}</div>`);return}
+  const v={home:viewHome,month:viewMonth,leave:viewLeave,sched:viewSched,team:viewTeam,reports:viewReports,admin:viewAdmin}[S.tab];
+  app.innerHTML=shell(`<div class="empty">…</div>`);
+  const html=await v().catch(e=>{toast(e.message);return ""});
+  const m=$("main");if(m)m.innerHTML=html;
+  if(S.tab==="home")startClock();
+}
+
+/* ---------- home ---------- */
+function startClock(){
+  const f=()=>{const n=new Date(Date.now()+skew);const c=$("#clk");if(!c)return;
+    c.textContent=n.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:tz()});
+    $("#cld").textContent=n.toLocaleDateString(AR(lang),{weekday:"long",day:"numeric",month:"long",timeZone:tz()})};
+  f();tick=setInterval(f,1000);
+}
+async function viewHome(){
+  S.me=await A("att_me");const m=S.me;skew=new Date(m.now)-Date.now();
+  let dash="";
+  if(isStaff()){
+    const [b,inb]=await Promise.all([A("att_admin_board",{p_day:m.today}),A("att_leave_inbox",{p_status:"pending"})]);
+    S.pendingN=inb.length;const c={present:0,late:0,absent:0,leave:0,pending:0};b.rows.forEach(r=>{if(c[r.status]!==undefined)c[r.status]++});
+    dash=`<div class="card"><h2>${isAdmin()?t("dash_owner"):t("dash_eng")}</h2><div class="stats" style="margin-bottom:0"><div class="stat"><b style="color:var(--ok)">${c.present}</b><span>${t("present_n")}</span></div><div class="stat"><b style="color:var(--warn)">${c.late}</b><span>${t("late_n")}</span></div><div class="stat"><b style="color:var(--bad)">${c.absent}</b><span>${t("absent_n")}</span></div><div class="stat"><b style="color:var(--lv)">${c.leave}</b><span>${t("leave_n")}</span></div></div>
+    <div class="times" style="margin-top:12px;display:block"><div onclick="go('leave')" style="cursor:pointer"><span class="muted">${t("pending_leave")}</span><b>${inb.length}</b></div></div></div>`;
+  }
+  if(isAdmin())return dash+`<div class="card"><div class="muted">${t("install")}</div></div>`;
+  const sh=m.day_off?t("dayoff"):`${m.shift_name?esc(m.shift_name)+" · ":""}${m.shift_start.slice(0,5)} → ${hmAdd(m.shift_start,m.shift_hours)}`;
+  let btn;
+  if(m.status==="absent"||m.status==="leave")btn=`<div class="err" style="background:#e9e6fb;color:var(--lv)">${t("marked")}</div>`;
+  else if(!m.check_in)btn=`<button class="punch" onclick="punch('att_check_in')">⬇️ ${t("checkin")}</button>`;
+  else if(!m.check_out)btn=`<button class="punch out" onclick="punch('att_check_out')">⬆️ ${t("checkout")}</button>`;
+  else btn=`<button class="punch" disabled>✔ ${t("checked_out")}</button>`;
+  return dash+`<div class="card bignow"><div class="clock" id="clk">--:--:--</div><div class="clock-d" id="cld"></div>
+   <div class="shiftpill">${t("shift")}: ${sh}</div>
+   ${btn}
+   <div class="times"><div><span class="muted">${t("in")}</span><b>${fmtT(m.check_in)}</b></div><div><span class="muted">${t("out")}</span><b>${fmtT(m.check_out)}</b></div></div>
+   <div style="margin-top:12px">${stat(m.status)}</div>
+   <div class="muted" style="margin-top:10px">🔒 ${t("srv")}${m.gps_required?` · 📍 ${m.radius}m`:""}</div></div>
+   <div class="card"><div class="row-between"><b>${t("bal")}</b></div><div class="stats" style="margin:10px 0 0"><div class="stat"><b>${m.total}</b><span>${t("total_l")}</span></div><div class="stat"><b style="color:var(--lv)">${m.used}</b><span>${t("used_l")}</span></div><div class="stat"><b style="color:var(--pri)">${m.balance}</b><span>${t("remain_l")}</span></div><div class="stat"><b style="font-size:16px;padding-top:6px">${t("days")}</b><span>&nbsp;</span></div></div></div>`;
+}
+const hmAdd=(start,h)=>{const [a,b]=start.split(":").map(Number);const tot=(a*60+b+Math.round(h*60))%1440;return String(Math.floor(tot/60)).padStart(2,"0")+":"+String(tot%60).padStart(2,"0")};
+function getPos(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej(new Error(t("loc_err")));navigator.geolocation.getCurrentPosition(p=>res(p.coords),()=>rej(new Error(t("loc_err"))),{enableHighAccuracy:true,timeout:15000,maximumAge:0})})}
+async function punch(fn){await guard(async()=>{
+  let a={};
+  if(S.me.gps_required){toast(t("loc_wait"));const c=await getPos();a={p_lat:c.latitude,p_lon:c.longitude,p_acc:c.accuracy}}
+  await A(fn,a);await boot()})}
+
+/* ---------- month ---------- */
+function monthRows(rows){
+  return rows.map(r=>`<div class="item"><div class="l"><b>${fmtD(r.day,{weekday:"short",day:"numeric"})}</b><small>${r.check_in?fmtT(r.check_in)+" → "+fmtT(r.check_out):""}${r.m&&r.m.worked_min!=null?" · "+hm(r.m.worked_min)+t("hrs"):""}${r.m&&r.m.late_min?` · ${t("late_m")} ${r.m.late_min}`:""}${r.m&&r.m.ot_min?` · OT ${hm(r.m.ot_min)}`:""}${r.edited_reason?` · ✎ ${esc(r.edited_reason)}`:""}</small></div>${stat(r.status)}</div>`).join("");
+}
+function sums(rows){
+  const c={present:0,late:0,absent:0,leave:0};let w=0,ot=0,lt=0,er=0;
+  rows.forEach(r=>{if(c[r.status]!==undefined)c[r.status]++;if(r.m){w+=r.m.worked_min||0;ot+=r.m.ot_min||0;lt+=r.m.late_min||0;er+=r.m.early_min||0}});
+  return Object.assign(c,{worked:w,ot,late_min:lt,early:er});
+}
+const monthStr=d=>d.slice(0,7)+"-01";
+function mnav(cur,fn){return `<div class="row-between" style="margin-bottom:12px"><button class="btn sec sm" onclick="${fn}(-1)">›</button><b>${new Date(cur+"T12:00:00Z").toLocaleDateString(AR(lang),{month:"long",year:"numeric",timeZone:"UTC"})}</b><button class="btn sec sm" onclick="${fn}(1)">‹</button></div>`}
+const shiftMonth=(cur,n)=>{const d=new Date(cur+"T12:00:00Z");d.setUTCMonth(d.getUTCMonth()+n,1);return d.toISOString().slice(0,10)};
+async function viewMonth(){
+  const cur=S.mon||monthStr(S.me.today);S.mon=cur;
+  const rows=await A("att_month",{p_month:cur});const s=sums(rows);
+  return mnav(cur,"monMove")+`<div class="stats"><div class="stat"><b style="color:var(--ok)">${s.present}</b><span>${t("present_n")}</span></div><div class="stat"><b style="color:var(--warn)">${s.late}</b><span>${t("late_n")}</span></div><div class="stat"><b style="color:var(--bad)">${s.absent}</b><span>${t("absent_n")}</span></div><div class="stat"><b style="color:var(--lv)">${s.leave}</b><span>${t("leave_n")}</span></div></div>
+  <div class="card"><div class="grid2"><div><span class="muted">${t("worked")}</span><b style="display:block;font-size:20px">${hm(s.worked)}</b></div><div><span class="muted">${t("ot")}</span><b style="display:block;font-size:20px">${hm(s.ot)}</b></div></div></div>
+  <div class="card list">${monthRows(rows)}</div>`;
+}
+function monMove(n){S.mon=shiftMonth(S.mon,n);render()}
+
+/* ---------- leave ---------- */
+async function viewLeave(){
+  const mine=await A("att_leave_mine");let out="";
+  const d0=S.me.today;
+  out+=`<div class="card"><h2>🌴 ${t("req_leave")}</h2><div class="muted">${t("total_l")}: <b>${mine.total}</b> · ${t("used_l")}: <b>${mine.used}</b> · ${t("remain_l")}: <b>${mine.balance}</b> ${t("days")}</div>
+   <div class="grid2"><div><label>${t("from")}</label><input type="date" id="lf" min="${d0}" value="${d0}"></div><div><label>${t("to")}</label><input type="date" id="lt" min="${d0}" value="${d0}"></div></div>
+   <label>${t("reason")}</label><input id="lr"><button class="btn block" style="margin-top:12px" onclick="reqLeave()">${t("send")}</button></div>`;
+  if(isStaff()){
+    const inbox=await A("att_leave_inbox",{p_status:"pending"});S.pendingN=inbox.length;
+    out+=`<div class="card"><h2>📥 ${t("inbox")} (${inbox.length})</h2><div class="list">${inbox.length?inbox.map(l=>`<div class="item" style="align-items:flex-start"><div class="l"><b>${esc(l.name)} <small>(${roleName(l.role)})</small></b><small>${fmtD(l.from)} → ${fmtD(l.to)} · ${l.days} ${t("days")} · ${t("bal")} ${l.balance}</small>${l.reason?`<small>${esc(l.reason)}</small>`:""}</div><div style="display:flex;gap:6px"><button class="btn ok sm" onclick="decide(${l.id},true)">${t("approve")}</button><button class="btn bad sm" onclick="decide(${l.id},false)">${t("reject")}</button></div></div>`).join(""):`<div class="empty">${t("none")}</div>`}</div></div>`;
+  }
+  out+=`<div class="card"><h2>${t("my_req")}</h2><div class="list">${mine.requests.length?mine.requests.map(l=>`<div class="item"><div class="l"><b>${fmtD(l.from)} → ${fmtD(l.to)} · ${l.days} ${t("days")}</b><small>${esc(l.reason||"")}${l.note?" · "+esc(l.note):""}</small></div><div>${leaveSt(l.status)}${l.status==="pending"?`<div><button class="btn sm bad" style="margin-top:4px" onclick="cancelLeave(${l.id})">${t("cancel")}</button></div>`:""}</div></div>`).join(""):`<div class="empty">${t("none")}</div>`}</div></div>`;
+  return out;
+}
+const leaveSt=s=>`<span class="st ${s==="approved"?"present":s==="rejected"?"absent":s==="pending"?"pending":"off"}">${t(s)}</span>`;
+async function reqLeave(){await guard(async()=>{await A("att_leave_request",{p_from:$("#lf").value,p_to:$("#lt").value,p_reason:$("#lr").value});toast(t("saved"));await boot()})}
+async function cancelLeave(id){await guard(async()=>{await A("att_leave_cancel",{p_id:id});render()})}
+function decide(id,ok){
+  sheet(`<h3>${ok?t("approve"):t("reject")}</h3><label>${t("note")}</label><input id="dn"><button class="btn block" style="margin-top:12px" onclick="doDecide(${id},${ok})">${t("save")}</button>`);
+}
+async function doDecide(id,ok){await guard(async()=>{await A("att_leave_decide",{p_id:id,p_approve:ok,p_note:$("#dn").value||null});closeSheet();toast(t("saved"));await boot();S.tab="leave";render()})}
+
+/* ---------- schedule ---------- */
+async function viewSched(){
+  const wk=S.wk||weekStart(S.me.today);S.wk=wk;
+  const [rows,shifts]=await Promise.all([A("att_week_get",{p_week:wk}),A("att_shifts_list")]);
+  const edit=isStaff();
+  const head=Array.from({length:7},(_,i)=>{const d=addD(wk,i);return `<th>${T[lang].days_ar[dow(d)]}<br><small>${fmtD(d,{day:"numeric",month:"numeric"})}</small></th>`}).join("");
+  const opts=(cur)=>`<option value="">${t("default_shift")}</option><option value="0" ${cur==="0"?"selected":""}>${t("offd")}</option>`+shifts.map(s=>`<option value="${s.id}" ${cur===String(s.id)?"selected":""}>${esc(s.name)} ${s.start}</option>`).join("");
+  const body=rows.map(r=>`<tr><td class="nm">${esc(r.name)}${r.role==="engineer"?` <small class="muted">(${roleName("engineer")})</small>`:""}</td>${r.days.map(d=>{
+     const isMe=false;const today=d.day===S.me.today?" today":"";
+     const canEdit=edit;
+     const cur=d.assigned?(d.shift_id==null?"0":String(d.shift_id)):"";
+     if(canEdit)return `<td><div class="cell${today}"><select onchange="setCell(${r.user_id},'${d.day}',this.value)">${opts(cur)}</select></div></td>`;
+     return `<td><div class="cell${d.assigned?(d.shift_id==null?" off":""):" none"}${today}">${d.assigned?(d.shift_id==null?t("offd"):esc(d.shift)+"<br>"+d.start):"-"}</div></td>`}).join("")}</tr>`).join("");
+  return `<div class="row-between" style="margin-bottom:12px"><button class="btn sec sm" onclick="wkMove(-7)">›</button><b>${t("week")} ${fmtD(wk)} - ${fmtD(addD(wk,6))}</b><button class="btn sec sm" onclick="wkMove(7)">‹</button></div>
+   <div class="card scroll"><table class="wk"><tr><th></th>${head}</tr>${body||`<tr><td class="empty">${t("none")}</td></tr>`}</table></div>
+   ${edit?`<button class="btn acc block" onclick="copyWeek()">📋 ${t("copy_prev")}</button>`:`<div class="muted" style="text-align:center">${t("readonly")}</div>`}`;
+}
+function wkMove(n){S.wk=addD(S.wk,n);render()}
+async function setCell(u,d,v){await guard(async()=>{await A("att_week_set",{p_user:u,p_day:d,p_shift:v===""?null:Number(v)});toast(t("saved"))})}
+async function copyWeek(){await guard(async()=>{await A("att_week_copy",{p_from:addD(S.wk,-7),p_to:S.wk});toast(t("saved"));render()})}
+
+/* ---------- team (today's board) ---------- */
+async function viewTeam(){
+  const day=S.day||S.me.today;S.day=day;
+  const b=await A("att_admin_board",{p_day:day});
+  const c={present:0,late:0,absent:0,leave:0,pending:0};b.rows.forEach(r=>{if(c[r.status]!==undefined)c[r.status]++});
+  return `<div class="row-between" style="margin-bottom:12px"><button class="btn sec sm" onclick="dayMove(-1)">›</button><b>${fmtD(day,{weekday:"long",day:"numeric",month:"long"})}</b><button class="btn sec sm" onclick="dayMove(1)">‹</button></div>
+  <div class="stats"><div class="stat"><b style="color:var(--ok)">${c.present}</b><span>${t("present_n")}</span></div><div class="stat"><b style="color:var(--warn)">${c.late}</b><span>${t("late_n")}</span></div><div class="stat"><b style="color:var(--bad)">${c.absent}</b><span>${t("absent_n")}</span></div><div class="stat"><b style="color:var(--lv)">${c.leave}</b><span>${t("leave_n")}</span></div></div>
+  <div class="card list">${b.rows.length?b.rows.map(r=>`<div class="item" onclick='editDay(${JSON.stringify({id:r.id,name:r.name,day,status:r.status,ci:r.check_in,co:r.check_out,note:r.edited_reason}).replace(/'/g,"&#39;")})' style="cursor:pointer"><div class="l"><b>${esc(r.name)}${r.role!=="tech"?` <small>(${roleName(r.role)})</small>`:""}</b><small>${r.check_in?fmtT(r.check_in)+" → "+fmtT(r.check_out):""}${r.m&&r.m.late_min?` · ${t("late_m")} ${r.m.late_min}`:""}${r.edited_reason?` · ✎ ${esc(r.edited_reason)}`:""}</small></div>${stat(r.status)}</div>`).join(""):`<div class="empty">${t("none")}</div>`}</div>`;
+}
+function dayMove(n){S.day=addD(S.day,n);render()}
+function editDay(o){
+  sheet(`<h3>${t("edit_day")}: ${esc(o.name)}</h3><div class="muted">${fmtD(o.day,{weekday:"long",day:"numeric",month:"long"})}</div>
+  <label>${t("status")}</label><select id="es" onchange="$('#etimes').style.display=this.value==='present'?'':'none'"><option value="present">${t("set_present")}</option><option value="absent">${t("set_absent")}</option><option value="leave">${t("set_leave")}</option><option value="clear">${t("clear")}</option></select>
+  <div id="etimes" class="grid2"><div><label>${t("time_in")}</label><input type="time" id="ei" value="${o.ci?fmtT(o.ci):""}"></div><div><label>${t("time_out")}</label><input type="time" id="eo" value="${o.co?fmtT(o.co):""}"></div></div>
+  <label>${t("reason_req")}</label><input id="er"><div class="grid2" style="margin-top:14px"><button class="btn" onclick='saveDay(${o.id},"${o.day}")'>${t("save")}</button><button class="btn sec" onclick="closeSheet()">${t("close")}</button></div>`);
+  $("#es").value=(o.status==="absent"||o.status==="leave")?o.status:"present";
+}
+async function saveDay(u,d){await guard(async()=>{
+  await A("att_admin_set_day",{p_user:u,p_day:d,p_status:$("#es").value,p_in:$("#ei").value||null,p_out:$("#eo").value||null,p_reason:$("#er").value});
+  closeSheet();toast(t("saved"));render()})}
+
+/* ---------- reports ---------- */
+async function viewReports(){
+  const cur=S.rmon||monthStr(S.me.today);S.rmon=cur;S.rt=S.rt||"att";
+  const segs=["att","late","leave","daily"];
+  const names={att:t("r_att"),late:t("r_late"),leave:t("r_leave"),daily:t("daily")};
+  const seg=`<div class="seg" style="overflow-x:auto">${segs.map(k=>`<button class="${S.rt===k?"on":""}" onclick="S.rt='${k}';render()">${names[k]}</button>`).join("")}</div>`;
+  const bar=`<div class="grid2" style="margin-bottom:12px"><button class="btn acc" onclick="exportXlsx()">⬇️ Excel</button><button class="btn sec" onclick="window.print()">🖨️ ${t("print")}</button></div><div class="muted" style="margin:-4px 0 10px">${t("pdf_hint")}</div>`;
+  let body="";
+  if(S.rt==="daily"){
+    const day=S.day||S.me.today;S.day=day;const b=await A("att_admin_board",{p_day:day});S.board=b;
+    body=`<div class="row-between" style="margin-bottom:12px"><button class="btn sec sm" onclick="dayMove(-1)">›</button><b>${fmtD(day,{weekday:"long",day:"numeric",month:"long"})}</b><button class="btn sec sm" onclick="dayMove(1)">‹</button></div>`+bar+
+     `<div class="card scroll"><table class="tbl"><tr><th>${t("person")}</th><th>${t("status")}</th><th>${t("in")}</th><th>${t("out")}</th><th>${t("late_m")}</th></tr>${b.rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${stat(r.status)}</td><td>${fmtT(r.check_in)}</td><td>${fmtT(r.check_out)}</td><td>${r.m&&r.m.late_min||0}</td></tr>`).join("")}</table></div>`;
+    return seg+body;
+  }
+  const mon=mnav(cur,"rMove");
+  if(S.rt==="att"||S.rt==="late"){
+    const rep=await A("att_admin_report",{p_month:cur});S.rep=rep;
+    if(S.rt==="att"){
+      const rows=rep.map(p=>({p,s:sums(p.days)}));
+      body=`<div class="card scroll"><table class="tbl"><tr><th>${t("person")}</th><th>${t("present_n")}</th><th>${t("late_n")}</th><th>${t("absent_n")}</th><th>${t("leave_n")}</th><th>${t("worked")}</th><th>${t("late_m")}</th><th>${t("early_m")}</th><th>OT</th></tr>
+      ${rows.map(({p,s})=>`<tr onclick="personDetail(${p.id})" style="cursor:pointer"><td><b>${esc(p.name)}</b></td><td>${s.present+s.late}</td><td>${s.late}</td><td>${s.absent}</td><td>${s.leave}</td><td>${hm(s.worked)}</td><td>${s.late_min}</td><td>${s.early}</td><td>${hm(s.ot)}</td></tr>`).join("")}</table></div>`;
+    }else{
+      const L=[];rep.forEach(p=>p.days.forEach(d=>{if(d.status==="late"||d.status==="absent")L.push([p.name,d])}));
+      body=`<div class="card scroll"><table class="tbl"><tr><th>${t("person")}</th><th>${t("today")}</th><th>${t("status")}</th><th>${t("late_m")}</th></tr>${L.length?L.map(([n,d])=>`<tr><td><b>${esc(n)}</b></td><td>${fmtD(d.day)}</td><td>${stat(d.status)}</td><td>${d.m&&d.m.late_min||0}</td></tr>`).join(""):`<tr><td colspan="4" class="empty">${t("none")}</td></tr>`}</table></div>`;
+    }
+  }else{
+    const rows=await A("att_leave_report");S.leaveRows=rows;
+    body=`<div class="card scroll"><table class="tbl"><tr><th>${t("person")}</th><th>${t("total_l")}</th><th>${t("used_l")}</th><th>${t("remain_l")}</th></tr>${rows.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${r.total}</td><td>${r.used}</td><td>${r.remaining}</td></tr>`).join("")}</table></div>
+     <div class="card list"><h2>${t("my_req")}</h2>${rows.flatMap(r=>r.requests.map(q=>`<div class="item"><div class="l"><b>${esc(r.name)}</b><small>${fmtD(q.from)} → ${fmtD(q.to)} · ${q.days} ${t("days")}${q.reason?" · "+esc(q.reason):""}</small></div>${leaveSt(q.status)}</div>`)).join("")||`<div class="empty">${t("none")}</div>`}</div>`;
+    return seg+bar+body;
+  }
+  return seg+mon+bar+body;
+}
+function rMove(n){S.rmon=shiftMonth(S.rmon,n);render()}
+function personDetail(id){const p=S.rep.find(x=>x.id===id);sheet(`<h3>${esc(p.name)}</h3><div class="list">${monthRows(p.days)}</div><button class="btn sec block" style="margin-top:12px" onclick="closeSheet()">${t("close")}</button>`)}
+let xlsxLoading=null;
+function loadXlsx(){if(window.ExcelJS)return Promise.resolve();if(!xlsxLoading)xlsxLoading=new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js";s.onload=res;s.onerror=()=>rej(new Error(t("net")));document.head.appendChild(s)});return xlsxLoading}
+async function exportXlsx(){
+  await guard(async()=>{await loadXlsx();
+  const ar=lang==="ar";const cur=S.rmon;const to=addD(shiftMonth(cur,1),-1);
+  const [rep,lv]=await Promise.all([A("att_admin_report",{p_month:cur}),A("att_leave_report")]);
+  const wb=new ExcelJS.Workbook();const rtl=[{rightToLeft:ar}];
+  const num=m=>Math.round((m||0)/60*100)/100;
+  const st=w=>{w.getRow(1).font={bold:true,color:{argb:"FFFFFFFF"}};w.getRow(1).fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF0F5E57"}};w.columns.forEach(c=>c.width=17);w.getColumn(1).width=26};
+  const ws=wb.addWorksheet(ar?"ملخص الحضور":"Attendance",{views:rtl});
+  ws.addRow(ar?["الاسم","حضور","تأخير (أيام)","غياب","إجازة","ساعات العمل","دقائق تأخير","دقائق انصراف مبكر","أوفر تايم (ساعة)"]:["Name","Present","Late days","Absent","Leave","Hours worked","Late min","Early-leave min","Overtime (h)"]);
+  rep.forEach(p=>{const s=sums(p.days);ws.addRow([p.name,s.present+s.late,s.late,s.absent,s.leave,num(s.worked),s.late_min,s.early,num(s.ot)])});st(ws);
+  const wl=wb.addWorksheet(ar?"التأخير والغياب":"Late & absence",{views:rtl});wl.addRow(ar?["الاسم","التاريخ","الحالة","دقائق تأخير"]:["Name","Date","Status","Late min"]);
+  rep.forEach(p=>p.days.forEach(d=>{if(d.status==="late"||d.status==="absent")wl.addRow([p.name,d.day,t("st_"+d.status),d.m?.late_min||0])}));st(wl);
+  const wv=wb.addWorksheet(ar?"الإجازات":"Leave",{views:rtl});wv.addRow(ar?["الاسم","الإجمالي","المستخدم","المتبقي"]:["Name","Total","Used","Remaining"]);
+  lv.forEach(r=>wv.addRow([r.name,r.total,r.used,r.remaining]));st(wv);
+  rep.forEach(p=>{const w=wb.addWorksheet(p.name.replace(/[\\\/\?\*\[\]:]/g,"").slice(0,28)||("u"+p.id),{views:rtl});
+    w.addRow(ar?["التاريخ","الحالة","الوردية","حضور","انصراف","ساعات","تأخير (د)","انصراف مبكر (د)","أوفر تايم (د)","ملاحظة"]:["Date","Status","Shift","In","Out","Hours","Late min","Early min","OT min","Note"]);
+    p.days.forEach(d=>w.addRow([d.day,t("st_"+d.status),d.m?.shift||"",d.check_in?fmtT(d.check_in):"",d.check_out?fmtT(d.check_out):"",d.m?.worked_min!=null?num(d.m.worked_min):"",d.m?.late_min||0,d.m?.early_min||0,d.m?.ot_min||0,d.note||""]));st(w)});
+  const buf=await wb.xlsx.writeBuffer();const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));a.download=`AFH-${cur.slice(0,7)}.xlsx`;document.body.appendChild(a);a.click();a.remove();})
+}
+
+/* ---------- admin (owner) ---------- */
+async function viewAdmin(){
+  const [users,st,shifts]=await Promise.all([A("att_admin_users"),A("att_settings_get"),A("att_shifts_list")]);
+  const seg=S.adm||"users";
+  const tabs=`<div class="seg">${["users","settings","shifts"].map(k=>`<button class="${seg===k?"on":""}" onclick="S.adm='${k}';render()">${t(k)}</button>`).join("")}</div>`;
+  if(seg==="users")return tabs+`<button class="btn block" style="margin-bottom:12px" onclick="addUser()">＋ ${t("add_user")}</button><div class="card list">${users.map(u=>`<div class="item" style="${u.active?"":"opacity:.5"}"><div class="l"><b>${esc(u.name)} ${u.active?"":`<small>(${t("inactive")})</small>`}</b><small>@${esc(u.username)} · ${roleName(u.role)} · ${t("total_l")} ${u.total} / ${t("used_l")} ${u.used} / ${t("remain_l")} ${u.balance}</small></div><button class="btn sec sm" onclick='userMenu(${JSON.stringify(u).replace(/'/g,"&#39;")})'>⋯</button></div>`).join("")}</div>`;
+  if(seg==="settings")return tabs+`<div class="card"><label>${t("shift_start")}</label><input type="time" id="s1" value="${st.shift_start.slice(0,5)}">
+   <label>${t("shift_hours")}</label><input type="number" id="s2" min="1" max="24" step="0.5" value="${st.shift_hours}">
+   <label>${t("grace")}</label><input type="number" id="s3" min="0" value="${st.grace_min}">
+   <label>${t("offdays")}</label><div class="dow">${T[lang].days_ar.map((n,i)=>`<label><input type="checkbox" class="od" value="${i}" ${st.off_days.includes(i)?"checked":""}>${n}</label>`).join("")}</div>
+   <label>📍 ${t("gps")}</label>${st.lat==null?`<div class="muted">${t("gps_off")}</div>`:""}
+   <div class="grid2"><div><label>${t("lat")}</label><input id="g1" type="number" step="any" value="${st.lat??""}"></div><div><label>${t("lon")}</label><input id="g2" type="number" step="any" value="${st.lon??""}"></div></div>
+   <button class="btn sec block" style="margin-top:8px" onclick="useLoc()">📍 ${t("use_loc")}</button>
+   <label>${t("radius")}</label><input id="g3" type="number" min="20" max="5000" value="${st.radius_m}">
+   <button class="btn block" style="margin-top:14px" onclick="saveSettings()">${t("save")}</button></div>`;
+  return tabs+`<div class="card"><h2>${t("shifts")}</h2><div class="list">${shifts.map(s=>`<div class="item"><div class="l"><b>${esc(s.name)}</b><small>${s.start} → ${hmAdd(s.start,s.hours)} (${s.hours}${t("hrs")})</small></div><div style="display:flex;gap:6px"><button class="btn sec sm" onclick='shiftSheet(${JSON.stringify(s).replace(/'/g,"&#39;")})'>✎</button><button class="btn bad sm" onclick="delShift(${s.id})">${t("del")}</button></div></div>`).join("")}</div></div><button class="btn block" onclick="shiftSheet(null)">＋ ${t("add_shift")}</button>`;
+}
+function addUser(){sheet(`<h3>${t("add_user")}</h3><label>${t("name")}</label><input id="an"><label>${t("user")}</label><input id="au" autocapitalize="none"><label>${t("newpin")}</label><input id="ap" inputmode="numeric"><label>${t("role")}</label><select id="ar"><option value="tech">${t("r_tech")}</option><option value="engineer">${t("r_engineer")}</option><option value="admin">${t("r_admin")}</option></select><button class="btn block" style="margin-top:14px" onclick="doAddUser()">${t("save")}</button>`)}
+async function doAddUser(){await guard(async()=>{await A("att_admin_add_user",{p_username:$("#au").value,p_name:$("#an").value,p_pin:$("#ap").value,p_role:$("#ar").value});closeSheet();toast(t("saved"));render()})}
+function userMenu(u){sheet(`<h3>${esc(u.name)}</h3><div class="muted">@${esc(u.username)}</div>
+  <label>${t("newpin")}</label><div style="display:flex;gap:8px"><input id="rp" inputmode="numeric"><button class="btn sm" onclick="doReset(${u.id})">${t("reset_pin")}</button></div>
+  <label>${t("set_bal")} (${t("total_l")})</label><div style="display:flex;gap:8px"><input id="rb" type="number" step="0.5" value="${u.total}"><button class="btn sm" onclick="doBal(${u.id})">${t("save")}</button></div>
+  <label>${t("role")}</label><div style="display:flex;gap:8px"><select id="rr"><option value="tech">${t("r_tech")}</option><option value="engineer">${t("r_engineer")}</option><option value="admin">${t("r_admin")}</option></select><button class="btn sm" onclick="doRole(${u.id})">${t("save")}</button></div>
+  <button class="btn ${u.active?"bad":"ok"} block" style="margin-top:16px" onclick="doActive(${u.id},${!u.active})">${u.active?t("deactivate"):t("activate")}</button><button class="btn bad block" style="margin-top:8px" onclick="doDel(${u.id})">🗑 ${t("del_user")}</button>`);$("#rr").value=u.role}
+const adm=(fn,a)=>guard(async()=>{await A(fn,a);closeSheet();toast(t("saved"));render()});
+const doReset=id=>adm("att_admin_reset_pin",{p_user:id,p_pin:$("#rp").value});
+const doBal=id=>adm("att_admin_set_balance",{p_user:id,p_days:Number($("#rb").value)});
+const doRole=id=>adm("att_admin_set_role",{p_user:id,p_role:$("#rr").value});
+const doDel=id=>{if(confirm(t("confirm_del")))adm("att_admin_delete_user",{p_user:id})};
+const doActive=(id,v)=>adm("att_admin_set_active",{p_user:id,p_active:v});
+const saveSettings=()=>adm("att_settings_set",{p_start:$("#s1").value,p_hours:Number($("#s2").value),p_grace:Number($("#s3").value),p_off:[...document.querySelectorAll(".od:checked")].map(x=>Number(x.value)),p_lat:$("#g1").value===""?null:Number($("#g1").value),p_lon:$("#g2").value===""?null:Number($("#g2").value),p_radius:Number($("#g3").value)||150});
+async function useLoc(){await guard(async()=>{const c=await getPos();$("#g1").value=c.latitude.toFixed(6);$("#g2").value=c.longitude.toFixed(6);toast(t("loc_set")+" ±"+Math.round(c.accuracy)+"m")})}
+function shiftSheet(s){sheet(`<h3>${t("shifts")}</h3><label>${t("shift_name")}</label><input id="sn" value="${s?esc(s.name):""}"><div class="grid2"><div><label>${t("from")}</label><input type="time" id="ss" value="${s?s.start:"08:00"}"></div><div><label>${t("shift_hours")}</label><input type="number" id="shh" value="${s?s.hours:8}" step="0.5"></div></div><button class="btn block" style="margin-top:14px" onclick="doShift(${s?s.id:"null"})">${t("save")}</button>`)}
+const doShift=id=>adm("att_admin_shift_save",{p_id:id,p_name:$("#sn").value,p_start:$("#ss").value,p_hours:Number($("#shh").value)});
+const delShift=id=>adm("att_admin_shift_delete",{p_id:id});
+
+/* ---------- pin / sheet ---------- */
+function pinForm(forced){return `<label>${t("old_pin")}</label><input id="po" type="password" inputmode="numeric"><label>${t("newpin")}</label><input id="pn" type="password" inputmode="numeric"><button class="btn block" style="margin-top:14px" onclick="doPin()">${t("save")}</button>`}
+function pinSheet(){sheet(`<h3>🔑 ${t("chpin")}</h3>${pinForm()}`)}
+async function doPin(){await guard(async()=>{await A("att_change_pin",{p_old:$("#po").value,p_new:$("#pn").value});closeSheet();toast(t("saved"));await boot()})}
+function sheet(h){closeSheet();const d=document.createElement("div");d.className="sheet-bg";d.id="sh";d.innerHTML=`<div class="sheet">${h}</div>`;d.addEventListener("click",e=>{if(e.target===d)closeSheet()});document.body.appendChild(d)}
+function closeSheet(){const d=$("#sh");if(d)d.remove()}
+
+document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+boot();
+</script>
+</body>
+</html>
