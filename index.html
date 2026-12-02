@@ -98,7 +98,7 @@ st_present:"حاضر",st_late:"متأخر",st_absent:"غائب",st_leave:"إجا
 checked_in:"تم تسجيل حضورك",checked_out:"تم تسجيل انصرافك",marked:"تم تسجيلك غائب/إجازة اليوم، كلم المسؤول",
 srv:"الوقت من السيرفر ولا يمكن تعديله",bal:"رصيد الإجازات",days:"يوم",
 hrs:"ساعات",worked:"ساعات العمل",late_m:"دقائق تأخير",early_m:"دقائق انصراف مبكر",ot:"أوفر تايم (ساعة)",
-req_leave:"طلب إجازة",from:"من",to:"إلى",reason:"السبب",send:"إرسال الطلب",my_req:"طلباتي",pending:"قيد المراجعة",approved:"موافق عليها",rejected:"مرفوضة",cancelled:"ملغية",cancel:"إلغاء الطلب",
+req_leave:"طلب إجازة",from:"من",to:"إلى",reason:"السبب",send:"إرسال الطلب",my_req:"طلباتي",pending:"قيد المراجعة",eng_approved:"بانتظار موافقة المالك",eng_ok:"وافق المهندس",approved:"موافق عليها",rejected:"مرفوضة",cancelled:"ملغية",cancel:"إلغاء الطلب",
 inbox:"طلبات للمراجعة",approve:"موافقة",reject:"رفض",note:"ملاحظة",none:"لا يوجد",
 week:"الأسبوع",copy_prev:"نسخ الأسبوع اللي فات",prev:"السابق",next:"التالي",unassigned:"-",offd:"راحة",default_shift:"الافتراضي",
 present_n:"حاضر",late_n:"متأخر",absent_n:"غائب",leave_n:"إجازة",pend_n:"لم يسجل",
@@ -130,7 +130,7 @@ st_present:"Present",st_late:"Late",st_absent:"Absent",st_leave:"Leave",st_off:"
 checked_in:"You are checked in",checked_out:"You are checked out",marked:"You are marked absent/leave today. Ask your manager",
 srv:"Time comes from the server and cannot be edited",bal:"Leave balance",days:"days",
 hrs:"h",worked:"Hours worked",late_m:"Late minutes",early_m:"Early-leave minutes",ot:"Overtime (h)",
-req_leave:"Request leave",from:"From",to:"To",reason:"Reason",send:"Send request",my_req:"My requests",pending:"Pending",approved:"Approved",rejected:"Rejected",cancelled:"Cancelled",cancel:"Cancel request",
+req_leave:"Request leave",from:"From",to:"To",reason:"Reason",send:"Send request",my_req:"My requests",pending:"Pending",eng_approved:"Awaiting owner approval",eng_ok:"Engineer approved",approved:"Approved",rejected:"Rejected",cancelled:"Cancelled",cancel:"Cancel request",
 inbox:"Requests to review",approve:"Approve",reject:"Reject",note:"Note",none:"Nothing here",
 week:"Week",copy_prev:"Copy last week",prev:"Prev",next:"Next",unassigned:"-",offd:"Off",default_shift:"Default",
 present_n:"Present",late_n:"Late",absent_n:"Absent",leave_n:"Leave",pend_n:"Not yet",
@@ -313,12 +313,12 @@ async function viewLeave(){
    <label>${t("reason")}</label><input id="lr"><button class="btn block" style="margin-top:12px" onclick="reqLeave()">${t("send")}</button></div>`;
   if(isStaff()){
     const inbox=await A("att_leave_inbox",{p_status:"pending"});S.pendingN=inbox.length;
-    out+=`<div class="card"><h2>📥 ${t("inbox")} (${inbox.length})</h2><div class="list">${inbox.length?inbox.map(l=>`<div class="item" style="align-items:flex-start"><div class="l"><b>${esc(l.name)} <small>(${roleName(l.role)})</small></b><small>${fmtD(l.from)} → ${fmtD(l.to)} · ${l.days} ${t("days")} · ${t("bal")} ${l.balance}</small>${l.reason?`<small>${esc(l.reason)}</small>`:""}</div><div style="display:flex;gap:6px"><button class="btn ok sm" onclick="decide(${l.id},true)">${t("approve")}</button><button class="btn bad sm" onclick="decide(${l.id},false)">${t("reject")}</button></div></div>`).join(""):`<div class="empty">${t("none")}</div>`}</div></div>`;
+    out+=`<div class="card"><h2>📥 ${t("inbox")} (${inbox.length})</h2><div class="list">${inbox.length?inbox.map(l=>`<div class="item" style="align-items:flex-start"><div class="l"><b>${esc(l.name)} <small>(${roleName(l.role)})</small></b><small>${fmtD(l.from)} → ${fmtD(l.to)} · ${l.days} ${t("days")} · ${t("bal")} ${l.balance}</small>${l.status==="eng_approved"?`<small style="color:var(--ok)">✔ ${t("eng_ok")}${l.eng_name?": "+esc(l.eng_name):""}${l.eng_note?" · "+esc(l.eng_note):""}</small>`:""}${l.reason?`<small>${esc(l.reason)}</small>`:""}</div><div style="display:flex;gap:6px"><button class="btn ok sm" onclick="decide(${l.id},true)">${t("approve")}</button><button class="btn bad sm" onclick="decide(${l.id},false)">${t("reject")}</button></div></div>`).join(""):`<div class="empty">${t("none")}</div>`}</div></div>`;
   }
-  out+=`<div class="card"><h2>${t("my_req")}</h2><div class="list">${mine.requests.length?mine.requests.map(l=>`<div class="item"><div class="l"><b>${fmtD(l.from)} → ${fmtD(l.to)} · ${l.days} ${t("days")}</b><small>${esc(l.reason||"")}${l.note?" · "+esc(l.note):""}</small></div><div>${leaveSt(l.status)}${l.status==="pending"?`<div><button class="btn sm bad" style="margin-top:4px" onclick="cancelLeave(${l.id})">${t("cancel")}</button></div>`:""}</div></div>`).join(""):`<div class="empty">${t("none")}</div>`}</div></div>`;
+  out+=`<div class="card"><h2>${t("my_req")}</h2><div class="list">${mine.requests.length?mine.requests.map(l=>`<div class="item"><div class="l"><b>${fmtD(l.from)} → ${fmtD(l.to)} · ${l.days} ${t("days")}</b><small>${esc(l.reason||"")}${l.note?" · "+esc(l.note):""}</small></div><div>${leaveSt(l.status)}${l.status==="pending"||l.status==="eng_approved"?`<div><button class="btn sm bad" style="margin-top:4px" onclick="cancelLeave(${l.id})">${t("cancel")}</button></div>`:""}</div></div>`).join(""):`<div class="empty">${t("none")}</div>`}</div></div>`;
   return out;
 }
-const leaveSt=s=>`<span class="st ${s==="approved"?"present":s==="rejected"?"absent":s==="pending"?"pending":"off"}">${t(s)}</span>`;
+const leaveSt=s=>`<span class="st ${s==="approved"?"present":s==="rejected"?"absent":s==="pending"||s==="eng_approved"?"pending":"off"}">${t(s)}</span>`;
 async function reqLeave(){await guard(async()=>{await A("att_leave_request",{p_from:$("#lf").value,p_to:$("#lt").value,p_reason:$("#lr").value});toast(t("saved"));await boot()})}
 async function cancelLeave(id){await guard(async()=>{await A("att_leave_cancel",{p_id:id});render()})}
 function decide(id,ok){
